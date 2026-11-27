@@ -77,7 +77,6 @@ function adim(array $s, string $a): array {
             }
         }
 
-        // Müşteri sonrası rastgele olay kontrolü
         $gelenOlay = olay((int)$s['no'], (int)$s['musteri_sira']);
         if ($gelenOlay === 'elektrik') {
             $s['elektrik'] = 2;
@@ -112,7 +111,7 @@ function adim(array $s, string $a): array {
         return $s;
     }
 
-    // Günü kapatma ('G')
+
     if ($a === 'G') {
         if ($s['gunluk_musteri'] < 5) {
             return $s;
@@ -152,7 +151,7 @@ function adim(array $s, string $a): array {
         return $s;
     }
 
-    // Tedarik işlemi ('T-urun-adet')
+
     if (str_starts_with($a, 'T-')) {
         $bolumler = explode('-', $a);
         if (count($bolumler) === 3) {
